@@ -62,7 +62,7 @@ test("tools/list exposes web_search and free_search_test", async () => {
   await session(async (send) => {
     const res = await send({ jsonrpc: "2.0", id: 2, method: "tools/list" });
     const names = res.result.tools.map((t) => t.name);
-    assert.deepEqual(names.sort(), ["free_search_test", "web_search"]);
+    assert.deepEqual(names.sort(), ["free_search_test", "web_fetch", "web_search"]);
   });
 }, 15000);
 
@@ -80,3 +80,19 @@ test("free_search_test probe returns engine health lines", async () => {
     assert.match(res.result.content[0].text, /bing: /);
   });
 }, 30000);
+
+test("fetch tool end-to-end against mock endpoint", async () => {
+  await session(async (send) => {
+    const res = await send({ jsonrpc: "2.0", id: 5, method: "tools/call", params: { name: "web_fetch", arguments: { url: `http://127.0.0.1:${port}/fetch-target` } } });
+    assert.match(res.result.content[0].text, /Fetched: /);
+    assert.match(res.result.content[0].text, /result one|opencode/);
+  });
+}, 30000);
+
+test("tools/list includes the fetch tool web_fetch", async () => {
+  await session(async (send) => {
+    const res = await send({ jsonrpc: "2.0", id: 6, method: "tools/list" });
+    const names = res.result.tools.map((t) => t.name);
+    assert.ok(names.includes("web_fetch"));
+  });
+}, 15000);

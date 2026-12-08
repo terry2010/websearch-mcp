@@ -1,6 +1,6 @@
 {
   "name": "@websearch/mcp",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Keyless web search MCP server — stdio tools for Claude Code, Cursor and MCP hosts, 25 free engines, no API keys",
   "type": "module",
   "license": "MIT",
@@ -30,7 +30,7 @@
     "node": ">=20"
   },
   "dependencies": {
-    "free-search-core": "^0.1.5"
+    "free-search-core": "^0.2.0"
   },
   "repository": {
     "type": "git",
