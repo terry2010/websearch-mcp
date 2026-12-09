@@ -1,1 +1,4 @@
 node_modules/
+
+# NEVER commit internal docs (strategy intel, acceptance)
+docs/

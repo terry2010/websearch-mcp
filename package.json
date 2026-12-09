@@ -8,17 +8,22 @@
     "websearch-mcp": "./bin/websearch-mcp.js"
   },
   "keywords": [
-    "web-search",
-    "search-engine",
+    "ai-agent",
+    "claude-code",
+    "cli",
+    "cline",
+    "codex",
+    "coding-agent",
+    "copilot",
+    "cursor",
     "keyless",
-    "no-api-key",
-    "multi-engine",
+    "llm",
     "mcp",
     "mcp-server",
-    "cli",
-    "ai-agent",
-    "llm",
-    "coding-agent"
+    "multi-engine",
+    "no-api-key",
+    "search-engine",
+    "web-search"
   ],
   "files": [
     "bin/",
