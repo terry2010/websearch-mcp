@@ -11,7 +11,7 @@ In plain words: this package lets you (or your AI agent) search the web for free
 ## Use
 
 - Run `websearch-mcp` to start a stdio MCP server, or configure your MCP host with `npx -y @websearch/mcp`
-- MCP tools: `web_search` — args `query` (required), `engine` (optional id or "all"), `maxResults` (1-30); `web_fetch` — args `url` (required), `maxChars` (optional); `free_search_test` — args `engine` (optional)
+- MCP tools: `web_search` — args `query` (required), `engine` (optional id or "all"), `maxResults` (1-30); `web_fetch` — args `url` (required), `maxChars` (optional); `web_search_test` — args `engine` (optional)
 
 ## Key facts
 

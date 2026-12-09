@@ -58,11 +58,11 @@ test("initialize handshake carries package identity @websearch/mcp", async () =>
   });
 }, 15000);
 
-test("tools/list exposes web_search and free_search_test", async () => {
+test("tools/list exposes web_search and web_search_test", async () => {
   await session(async (send) => {
     const res = await send({ jsonrpc: "2.0", id: 2, method: "tools/list" });
     const names = res.result.tools.map((t) => t.name);
-    assert.deepEqual(names.sort(), ["free_search_test", "web_fetch", "web_search"]);
+    assert.deepEqual(names.sort(), ["web_fetch", "web_search", "web_search_test"]);
   });
 }, 15000);
 
@@ -73,9 +73,9 @@ test("web_search end-to-end against mock engine endpoints", async () => {
   });
 }, 30000);
 
-test("free_search_test probe returns engine health lines", async () => {
+test("web_search_test probe returns engine health lines", async () => {
   await session(async (send) => {
-    const res = await send({ jsonrpc: "2.0", id: 4, method: "tools/call", params: { name: "free_search_test", arguments: { engine: "bing" } } });
+    const res = await send({ jsonrpc: "2.0", id: 4, method: "tools/call", params: { name: "web_search_test", arguments: { engine: "bing" } } });
     assert.match(res.result.content[0].text, /Engine test/);
     assert.match(res.result.content[0].text, /bing: /);
   });

@@ -22,7 +22,7 @@ Point your MCP host at it:
 { "mcpServers": { "websearch-mcp": { "command": "npx", "args": ["-y", "@websearch/mcp"] } } }
 ```
 
-Tools exposed: `web_search` (search with fallback or fan-out), `web_fetch` (fetch a page as clean markdown) and `free_search_test` (live engine health probe).
+Tools exposed: `web_search` (search with fallback or fan-out), `web_fetch` (fetch a page as clean markdown) and `web_search_test` (live engine health probe).
 
 ## Why it exists
 
