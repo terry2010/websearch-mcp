@@ -1,6 +1,6 @@
 {
   "name": "@websearch/mcp",
-  "version": "0.4.8",
+  "version": "0.4.9",
   "description": "Keyless web search MCP server \u2014 stdio tools for Claude Code, Cursor and MCP hosts, 25 free engines, no API keys",
   "type": "module",
   "license": "MIT",
@@ -45,7 +45,9 @@
   "bugs": "https://github.com/terry2010/websearch-mcp/issues",
   "scripts": {
     "test": "node --test test/mcp.test.js",
-    "prepack": "npm install --no-audit --no-fund --silent"
+    "prepack": "npm install --no-audit --no-fund --silent",
+    "test:e2e": "node --test test/e2e.test.js",
+    "test:artifact": "node scripts/artifact-test.mjs"
   },
   "bundleDependencies": [
     "free-search-core"
