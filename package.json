@@ -1,6 +1,6 @@
 {
   "name": "@websearch/mcp",
-  "version": "0.4.13",
+  "version": "0.4.14",
   "description": "Keyless web search MCP server — stdio tools for Claude Code, Cursor and MCP hosts, 25 free engines, no API keys",
   "type": "module",
   "license": "MIT",
@@ -16,26 +16,34 @@
     "coding-agent",
     "copilot",
     "cursor",
+    "free-search",
+    "grok",
+    "junie",
+    "kilo",
     "keyless",
     "llm",
     "mcp",
     "mcp-server",
     "multi-engine",
     "no-api-key",
+    "opencode",
+    "pi",
     "search-engine",
+    "tavily-alternative",
     "web-search"
   ],
   "files": [
     "bin/",
     "LICENSE",
     "README.md",
-    "llms.txt"
+    "llms.txt",
+    "llms-install.md"
   ],
   "engines": {
     "node": ">=20"
   },
   "dependencies": {
-    "free-search-core": "0.2.14"
+    "free-search-core": "0.2.15"
   },
   "repository": {
     "type": "git",
