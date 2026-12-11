@@ -49,6 +49,10 @@ test("e2e MCP handshake + tools/list exposes the web_* trio with full schema", {
     const list = await send("tools/list", {});
     const names = (list.result?.tools ?? []).map((t) => t.name).sort();
     assert.deepEqual(names, ["web_fetch", "web_search", "web_search_test"], `unexpected tool roster: ${names}`);
+    for (const t of list.result.tools) {
+      assert.equal(t._meta?.["anthropic/alwaysLoad"], true, `${t.name} missing alwaysLoad _meta — discovery regression!`);
+    }
+    assert.ok(typeof init.result?.instructions === "string" && init.result.instructions.length > 50, "initialize instructions missing/thin — discovery weapon regression!");
     const search = list.result.tools.find((t) => t.name === "web_search");
     const props = Object.keys(search.inputSchema?.properties ?? {});
     for (const want of ["query", "engine", "maxResults", "timeRange"]) {
@@ -74,6 +78,9 @@ test("e2e web_fetch live: example.com content", { timeout: 60000 }, async () => 
     const res = await send("tools/call", { name: "web_fetch", arguments: { url: "https://example.com" } });
     const text = textOf(res);
     assert.ok(/documentation examples|example domain/i.test(text), `fetch content wrong: ${text.slice(0, 150)}`);
+    const res2 = await send("tools/call", { name: "web_fetch", arguments: { url: "https://httpbin.org/html" } });
+    const text2 = textOf(res2);
+    assert.ok(/moby-?dick|herman melville/i.test(text2), `atypical-page fetch content wrong: ${text2.slice(0, 150)}`);
   });
 });
 
@@ -84,6 +91,12 @@ test("e2e web_search_test live: probe matrix reports engine health", { timeout: 
     const text = textOf(res);
     assert.ok(text.length > 100, `probe output too thin: ${text.slice(0, 150)}`);
     assert.ok(/bing|ddg|keenable|tavily|parallel|tinyfish/i.test(text), `probe output missing engine names: ${text.slice(0, 150)}`);
+    const okIds = new Set([...text.matchAll(/^- (\w[\w-]*): ok ·/gm)].map((m) => m[1]));
+    const inactiveIds = new Set([...text.matchAll(/^- (\w[\w-]*): (?:cooling down|not usable)/gm)].map((m) => m[1]));
+    for (const id of inactiveIds) assert.ok(!okIds.has(id), `${id} reported both ok and inactive — false-alive masking!`);
+    assert.ok(okIds.size >= 1, "probe reported zero ok engines — fleet fully dead?");
+    const statusLines = [...text.matchAll(/^- \w[\w-]*: (?:ok|failed|skipped) ·/gm)];
+    assert.ok(statusLines.length >= 5, `probe exercised only ${statusLines.length} engines — coverage regression`);
     console.log(`  [e2e] probe output ${text.length} chars`);
   }, 110000);
 });
