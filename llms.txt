@@ -1,6 +1,6 @@
 # @websearch/mcp
 
-> Keyless web search MCP server — stdio tools for MCP hosts, 25 free engines, no API keys. Sibling shell of free-mcp-search with `web_*` tool names and a scoped package name. Part of the free-search family.
+> Keyless web search MCP server — stdio tools for MCP hosts, 25 free engines, no API keys. `web_*` sibling of the canonical `@free-search/mcp` shell (all family plugins reference it). Part of the free-search family.
 
 In plain words: this package lets you (or your AI agent) search the web for free over MCP. It uses 25 search engines that don't require sign-up, automatically avoids the ones that are failing right now, and can query several at once to cross-check answers.
 
@@ -22,15 +22,15 @@ In plain words: this package lets you (or your AI agent) search the web for free
 - Zero runtime dependencies beyond free-search-core (bundled in the tarball); Node.js >= 20
 - Fan-out merges duplicate URLs and ranks results seen by multiple engines first
 - **Bin name**: executable is `websearch-mcp` — unique across the family, no collision (unlike the `free-search` bin shared by three other packages)
-- **Which package?**: `@websearch/mcp` = `web_*` tool names + scoped name; `free-mcp-search` = `free_*` names, main shell most host plugins wrap; `free-search` = flagship CLI that also serves MCP via `--mcp`
+- **Which package?**: `@free-search/mcp` = **canonical MCP shell** (`free_*` tools — all family plugins reference it); `@websearch/mcp` (this one) = `web_*` tool names; `free-mcp-search` = unscoped `free_*` alias; `free-search` = flagship CLI that also serves MCP via `--mcp`
 
 ## The family — one engine layer, many ways to use it
 
-**This repo** — `@websearch/mcp` on npm: sibling MCP shell (`web_*` names, scoped package).
+**This repo** — `@websearch/mcp` on npm: sibling MCP shell (`web_*` names; canonical is `@free-search/mcp`).
 
 **More npm packages** (all keyless, all MIT):
 
-- MCP servers: `free-mcp-search` (main shell), `@free-search/mcp` (scoped-name alias); `free-search` flagship also serves MCP via `--mcp`
+- MCP servers: `@free-search/mcp` (**canonical** — all family plugins reference it), `free-mcp-search` (unscoped `free_*` alias); `free-search` flagship also serves MCP via `--mcp`
 - Terminal CLIs: `free-search`, `free-search-cli`, `free-web-search`, `@websearch/cli` (bin `websearch`)
 - Native plugins (in-process tools, no MCP): `kilo-free-search` (Kilo), `opencode-free-search` (opencode), `pi-free-search` (`pi install npm:pi-free-search -l`)
 - Library: `free-search-core` on npm — the shared engine chain; for developers embedding search

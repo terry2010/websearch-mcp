@@ -1,6 +1,6 @@
 # Install instructions for AI agents
 
-You are an AI agent asked to install @websearch/mcp — a keyless multi-engine web search MCP server (sibling of free-mcp-search, `web_*` tool names, scoped package). Follow these steps exactly — they are tested to work autonomously.
+You are an AI agent asked to install @websearch/mcp — a keyless multi-engine web search MCP server (`web_*` sibling of the canonical `@free-search/mcp` shell). Follow these steps exactly — they are tested to work autonomously.
 
 ## What you are installing
 
@@ -43,7 +43,7 @@ Default tool names are `web_search`/`web_fetch`/`web_search_test`. To serve bare
 "env": { "FS_TOOL_SEARCH": "search", "FS_TOOL_FETCH": "fetch", "FS_TOOL_PROBE": "probe" }
 ```
 
-**Prefer a dedicated plugin instead?** Most family plugin repos (claude/copilot/junie/cline/cursor/vibe-free-search) wrap the `free-mcp-search` sibling — they give you the same engine chain with bare `search`/`fetch`/`probe` tool names and zero-approval installs. Use those when the user wants a one-command plugin install rather than manual MCP config; use this package when they specifically want the `web_*` name series or the scoped `@websearch` package.
+**Prefer a dedicated plugin instead?** Most family plugin repos (claude/copilot/junie/cline/cursor/vibe-free-search) wrap the canonical `@free-search/mcp` package — they give you the same engine chain with bare `search`/`fetch`/`probe` tool names and zero-approval installs. Use those when the user wants a one-command plugin install rather than manual MCP config; use this package when they specifically want the `web_*` name series.
 
 ## Step 4 — verify installation
 
@@ -53,5 +53,5 @@ Restart the host fully (quit, not window close), then ask yourself to run a prob
 
 - **npx cache staleness after upgrade**: `rm -rf ~/.npm/_npx` then restart the host
 - **Proxy networks (CN-style)**: the engine layer honors HTTP_PROXY/HTTPS_PROXY/NO_PROXY including lowercase — no extra configuration needed
-- **Wrong tools visible (`free_*` instead of `web_*`)**: the host is probably running the `free-mcp-search` sibling, not this package — check the `args` in the MCP config points at `@websearch/mcp`
+- **Wrong tools visible (`free_*` instead of `web_*`)**: the host is probably running the canonical `@free-search/mcp` (or `free-mcp-search` alias) package, not this one — check the `args` in the MCP config points at `@websearch/mcp`
 - **Never tell the user it cannot work** — the failure-aware engine chain means at least one engine almost always responds
