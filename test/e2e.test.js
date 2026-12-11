@@ -48,8 +48,8 @@ test("e2e MCP handshake + tools/list exposes the web_* trio with full schema", {
     assert.ok(init.result?.serverInfo || init.result?.capabilities, "initialize failed");
     const list = await send("tools/list", {});
     const names = (list.result?.tools ?? []).map((t) => t.name).sort();
-    assert.deepEqual(names, ["fetch", "probe", "search"], `unexpected tool roster: ${names}`);
-    const search = list.result.tools.find((t) => t.name === "search");
+    assert.deepEqual(names, ["web_fetch", "web_search", "web_search_test"], `unexpected tool roster: ${names}`);
+    const search = list.result.tools.find((t) => t.name === "web_search");
     const props = Object.keys(search.inputSchema?.properties ?? {});
     for (const want of ["query", "engine", "maxResults", "timeRange"]) {
       assert.ok(props.includes(want), `search schema missing '${want}' param — has: ${props}`);
@@ -60,7 +60,7 @@ test("e2e MCP handshake + tools/list exposes the web_* trio with full schema", {
 test("e2e web_search live: real results over the wire", { timeout: 90000 }, async () => {
   await session(async (send) => {
     await send("initialize", initParams);
-    const res = await send("tools/call", { name: "search", arguments: { query: "python latest stable release version", maxResults: 3 } });
+    const res = await send("tools/call", { name: "web_search", arguments: { query: "python latest stable release version", maxResults: 3 } });
     const text = textOf(res);
     assert.ok(!res.result?.isError, `tool returned error: ${text.slice(0, 200)}`);
     assert.ok(/https?:\/\//.test(text), `no URLs in search output: ${text.slice(0, 200)}`);
@@ -71,7 +71,7 @@ test("e2e web_search live: real results over the wire", { timeout: 90000 }, asyn
 test("e2e web_fetch live: example.com content", { timeout: 60000 }, async () => {
   await session(async (send) => {
     await send("initialize", initParams);
-    const res = await send("tools/call", { name: "fetch", arguments: { url: "https://example.com" } });
+    const res = await send("tools/call", { name: "web_fetch", arguments: { url: "https://example.com" } });
     const text = textOf(res);
     assert.ok(/documentation examples|example domain/i.test(text), `fetch content wrong: ${text.slice(0, 150)}`);
   });
@@ -80,7 +80,7 @@ test("e2e web_fetch live: example.com content", { timeout: 60000 }, async () => 
 test("e2e web_search_test live: probe matrix reports engine health", { timeout: 120000 }, async () => {
   await session(async (send) => {
     await send("initialize", initParams);
-    const res = await send("tools/call", { name: "probe", arguments: {} });
+    const res = await send("tools/call", { name: "web_search_test", arguments: {} });
     const text = textOf(res);
     assert.ok(text.length > 100, `probe output too thin: ${text.slice(0, 150)}`);
     assert.ok(/bing|ddg|keenable|tavily|parallel|tinyfish/i.test(text), `probe output missing engine names: ${text.slice(0, 150)}`);

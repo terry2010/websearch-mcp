@@ -11,7 +11,7 @@ In plain words: this package lets you (or your AI agent) search the web for free
 ## Use
 
 - Run `websearch-mcp` to start a stdio MCP server, or configure your MCP host with `npx -y @websearch/mcp`
-- MCP tools: `search` — args `query` (required), `engine` (optional id or "all" for consensus fan-out), `maxResults` (1-30), `timeRange` (optional freshness filter like "24h", "3d", "1w", or an ISO date); `fetch` — args `url` (required), `maxChars` (optional); `probe` — args `engine` (optional, enum of valid engine ids) for a live per-engine health check
+- MCP tools: `web_search` — args `query` (required), `engine` (optional id or "all" for consensus fan-out), `maxResults` (1-30), `timeRange` (optional freshness filter like "24h", "3d", "1w", or an ISO date); `web_fetch` — args `url` (required), `maxChars` (optional); `web_search_test` — args `engine` (optional, enum of valid engine ids) for a live per-engine health check
 - CLI toggles: `npx @websearch/mcp log on|off|status` — opt-in local JSONL evidence log at ~/.free-search/logs/ (off by default; never visible to the model)
 - Honors HTTP_PROXY/HTTPS_PROXY/NO_PROXY (incl. lowercase) for engine traffic — required in CN-style networks
 

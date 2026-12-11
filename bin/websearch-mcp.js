@@ -34,7 +34,7 @@ if (process.argv[2] === "log") {
 const cfg = normalizeConfig({});
 const scheduler = createScheduler({ env: process.env });
 logEvent("server-start", { pid: process.pid, version });
-const searchToolName = process.env.FS_TOOL_SEARCH || "search";
-const fetchToolName = process.env.FS_TOOL_FETCH || "fetch";
-const probeToolName = process.env.FS_TOOL_PROBE || "probe";
+const searchToolName = process.env.FS_TOOL_SEARCH || "web_search";
+const fetchToolName = process.env.FS_TOOL_FETCH || "web_fetch";
+const probeToolName = process.env.FS_TOOL_PROBE || "web_search_test";
 await createMcpServer({ scheduler, cfg, fetchToolName, searchToolName, probeToolName, serverInfo: { name: "@websearch/mcp", version } }).serve();
