@@ -87,3 +87,59 @@ test("e2e web_search_test live: probe matrix reports engine health", { timeout: 
     console.log(`  [e2e] probe output ${text.length} chars`);
   }, 110000);
 });
+
+// ─── feature coverage additions (2026-12-11 audit-driven) ───
+
+test("e2e env override: FS_TOOL_SEARCH renames the wire tool", { timeout: 30000 }, async () => {
+  const customEnv = { ...process.env, FS_CACHE_DIR: mkdtempSync(join(tmpdir(), "fs-e2e-env-")), FS_TOOL_SEARCH: "zz_custom_search" };
+  const child = spawn("node", [BIN], { env: customEnv, stdio: ["pipe", "pipe", "pipe"] });
+  try {
+    const out = await new Promise((resolve) => {
+      let buf = "";
+      child.stdout.on("data", (c) => {
+        buf += c.toString();
+        if (buf.includes('"tools"') || buf.split("\n").length > 3) resolve(buf);
+      });
+      child.stdin.write(JSON.stringify({ jsonrpc: "2.0", id: 1, method: "initialize", params: initParams }) + "\n");
+      child.stdin.write(JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }) + "\n");
+      child.stdin.write(JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/list", params: {} }) + "\n");
+      setTimeout(() => resolve(buf), 4000);
+    });
+    assert.ok(out.includes("zz_custom_search"), `env override dead — roster lacks custom name: ${out.slice(0, 200)}`);
+    assert.ok(!out.includes('"web_search"'), `default name leaked despite override`);
+  } finally { child.kill(); }
+});
+
+test("e2e web_search fan-out: engine all returns consensus over the wire", { timeout: 120000 }, async () => {
+  await session(async (send) => {
+    await send("initialize", initParams);
+    const res = await send("tools/call", { name: "web_search", arguments: { query: "opencode", engine: "all", maxResults: 3 } });
+    const text = textOf(res);
+    assert.ok(!res.result?.isError, `fan-out error: ${text.slice(0, 150)}`);
+    assert.ok(text.length > 100, `fan-out thin: ${text.slice(0, 150)}`);
+    console.log(`  [e2e] fan-out wire output ${text.length} chars`);
+  }, 110000);
+});
+
+test("e2e web_search timeRange param accepted over the wire", { timeout: 90000 }, async () => {
+  await session(async (send) => {
+    await send("initialize", initParams);
+    const res = await send("tools/call", { name: "web_search", arguments: { query: "python", timeRange: "week", maxResults: 2 } });
+    const text = textOf(res);
+    assert.ok(!res.result?.isError, `timeRange call error: ${text.slice(0, 150)}`);
+  });
+});
+
+test("e2e error paths: empty query + unknown tool behave sanely", { timeout: 30000 }, async () => {
+  await session(async (send) => {
+    await send("initialize", initParams);
+    const bad = await send("tools/call", { name: "web_search", arguments: { query: "" } });
+    const badText = textOf(bad);
+    assert.ok(bad.result?.isError || /empty|required|invalid/i.test(badText), `empty query not rejected: ${badText.slice(0, 120)}`);
+    const unk = await send("tools/call", { name: "nonexistent_tool", arguments: {} }).catch(() => null);
+    if (unk) {
+      const ut = textOf(unk);
+      assert.ok(unk.result?.isError || unk.error || /unknown/i.test(ut), `unknown tool not flagged`);
+    }
+  });
+});
