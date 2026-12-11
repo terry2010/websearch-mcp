@@ -1,6 +1,6 @@
 {
   "name": "@websearch/mcp",
-  "version": "0.4.12",
+  "version": "0.4.13",
   "description": "Keyless web search MCP server — stdio tools for Claude Code, Cursor and MCP hosts, 25 free engines, no API keys",
   "type": "module",
   "license": "MIT",
