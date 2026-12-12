@@ -1,0 +1,44 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.terry2010/websearch",
+  "title": "Websearch",
+  "description": "Keyless web search MCP server — stdio tools for MCP hosts, 25 free engines, no API key.",
+  "repository": {
+    "url": "https://github.com/terry2010/websearch-mcp",
+    "source": "github"
+  },
+  "version": "0.5.2",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@websearch/mcp",
+      "version": "0.5.2",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "FS_TOOL_SEARCH",
+          "description": "Override the search tool name (default: web_search)",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": false
+        },
+        {
+          "name": "FS_TOOL_FETCH",
+          "description": "Override the fetch tool name (default: web_fetch)",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": false
+        },
+        {
+          "name": "FS_TOOL_PROBE",
+          "description": "Override the probe tool name (default: web_search_test)",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}
