@@ -4,6 +4,7 @@
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![engines](https://img.shields.io/badge/keyless%20engines-25-blue)](https://github.com/terry2010/free-search-core)
 [![llms.txt](https://img.shields.io/badge/llms.txt-agent--readable-purple)](llms.txt)
+[![glama](https://glama.ai/mcp/servers/terry2010/websearch-mcp/badges/score.svg)](https://glama.ai/mcp/servers/terry2010/websearch-mcp)
 
 
 Keyless web search MCP server — stdio tools for MCP hosts, 25 free engines, no API keys.
