@@ -56,6 +56,24 @@ Debug logging (off by default, local JSONL only, never visible to the model):
 websearch-mcp log on|off|status
 ```
 
+## User configuration — `~/.free-search/config.json`
+
+Optional control file, no env vars needed — loaded once at server start (restart the host to apply):
+
+```json
+{
+  "chain": ["bing", "ddg", "exa"],
+  "disabledEngines": ["tavily"],
+  "searxngUrl": "https://your-instance.example.org",
+  "keys": { "zhipu": "sk-..." },
+  "blockedDomains": ["pinterest.com"],
+  "maxResults": 10,
+  "debugLog": false
+}
+```
+
+Every key is optional. `chain` reorders the fallback order, `disabledEngines` removes engines entirely, `keys` configures keyed opt-in engines (wins over env vars), `timeRange` sets a default freshness filter (`{"days": 7}` or `"24h"`/`"3d"`/`"1w"`). Invalid entries are dropped — a broken file never takes the server down. The `FS_CONFIG` env var overrides the file path.
+
 ## Why it exists
 
 - **Zero API keys, zero accounts** — every engine in the chain is free and anonymous
@@ -78,7 +96,7 @@ duckduckgo: 11 ok
 brave: failed
 ```
 
-URLs corroborated by multiple engines rank first; the trailer reports per-engine health.
+URLs returned by multiple engines rank first; the trailer reports per-engine health.
 
 ## FAQ
 
@@ -89,7 +107,7 @@ No. All 25 engines are keyless — no signup, no credit card, nothing to rotate.
 `@free-search/mcp` is the **canonical MCP shell** (`free_*` tools — all family plugins reference it). This package (`@websearch/mcp`) registers `web_search`/`web_fetch`/`web_search_test` — pick it for the `web_*` name series. `free-search` is the flagship CLI that *also* serves MCP via `--mcp`. For a terminal CLI use `npm i -g free-search`.
 
 **How is this different from the search built into my AI host?**
-Built-in search is usually a single backend that rate-limits or region-blocks silently. This server chains 25 engines with failure-aware fallback and adds consensus fan-out that ranks URLs corroborated by multiple independent engines.
+Built-in search is usually a single backend that rate-limits or region-blocks silently. This server chains 25 engines with failure-aware fallback and adds consensus fan-out that ranks URLs several independent engines agree on.
 
 **Does it work behind a corporate proxy or in restricted networks?**
 Yes — engine traffic honors `HTTP_PROXY`/`HTTPS_PROXY`/`NO_PROXY` including lowercase variants. No extra configuration needed.

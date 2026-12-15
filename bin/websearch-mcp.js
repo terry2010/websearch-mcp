@@ -2,7 +2,7 @@
 // stdio MCP server — thin shell over free-search-core (createMcpServer).
 // Also hosts the family-wide debug-log toggle CLI: `websearch-mcp log on|off|status`.
 import { readFileSync } from "node:fs";
-import { createScheduler, normalizeConfig, createMcpServer, logEvent, readDebugConfig, writeDebugConfig, logConfigPaths } from "free-search-core";
+import { createScheduler, normalizeConfig, createMcpServer, logEvent, readDebugConfig, writeDebugConfig, logConfigPaths, loadUserConfig } from "free-search-core";
 
 const { version } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
 
@@ -31,7 +31,9 @@ if (process.argv[2] === "log") {
   process.exit(0);
 }
 
-const cfg = normalizeConfig({});
+// User control file ~/.free-search/config.json is the base layer: chain ordering,
+// disabledEngines, searxngUrl & friends documented in the README actually apply.
+const cfg = normalizeConfig(loadUserConfig());
 const scheduler = createScheduler({ env: process.env });
 logEvent("server-start", { pid: process.pid, version });
 const searchToolName = process.env.FS_TOOL_SEARCH || "web_search";
